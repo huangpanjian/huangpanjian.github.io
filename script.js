@@ -9,7 +9,7 @@ function setLanguage(language) {
   languageButton.textContent = language === 'zh' ? 'EN' : '中文';
   languageButton.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换为中文');
   document.title = language === 'zh' ? '黄攀坚 · 福耀科技大学' : 'Panjian Huang · Fuyao University of Science and Technology';
-  try { localStorage.setItem('cui-style-lang', language); } catch (_) {}
+  try { localStorage.setItem('homepage-lang', language); } catch (_) {}
 }
 
 function currentPanelId() {
@@ -40,6 +40,6 @@ for (const link of navLinks) {
     if (link.hash === location.hash || (link.hash === '#home' && !location.hash)) showPanel();
   });
 }
-try { setLanguage(localStorage.getItem('cui-style-lang') || 'en'); } catch (_) { setLanguage('en'); }
+try { setLanguage(localStorage.getItem('homepage-lang') || 'en'); } catch (_) { setLanguage('en'); }
 document.getElementById('year').textContent = new Date().getFullYear();
 showPanel();
